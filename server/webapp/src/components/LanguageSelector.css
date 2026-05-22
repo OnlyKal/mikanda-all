@@ -1,0 +1,241 @@
+/* Language Selector Component */
+.language-selector {
+  position: relative;
+  display: inline-block;
+}
+
+.language-selector-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid var(--dm-color-4, #d4c5b9);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dm-color-1, #492b27);
+  transition: all 0.2s ease;
+}
+
+.language-selector-trigger:hover {
+  background: var(--dm-color-4, #d4c5b9);
+  border-color: var(--dm-color-3, #a05e4b);
+}
+
+.language-flag {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.language-code {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.language-chevron {
+  transition: transform 0.2s ease;
+  opacity: 0.6;
+}
+
+.language-chevron.open {
+  transform: rotate(180deg);
+}
+
+/* Dropdown */
+.language-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 200px;
+  background: white;
+  border: 1px solid var(--dm-color-4, #d4c5b9);
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 1000;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.language-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.language-option:hover {
+  background: transparent;
+  color: var(--dm-color-3, #a05e4b);
+}
+
+.language-option.selected {
+  background: rgba(160, 94, 75, 0.1);
+}
+
+.language-option .language-flag {
+  font-size: 24px;
+}
+
+.language-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.language-native {
+  font-weight: 600;
+  color: var(--dm-color-1, #492b27);
+  font-size: 14px;
+}
+
+.language-name {
+  font-size: 12px;
+  color: var(--dm-color-2, #6d4c42);
+  opacity: 0.8;
+}
+
+.language-check {
+  color: var(--dm-color-3, #a05e4b);
+}
+
+/* Inline variant */
+.language-selector-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.language-label {
+  font-weight: 500;
+  color: var(--dm-color-1, #492b27);
+  font-size: 14px;
+}
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .language-selector-trigger {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .language-flag {
+    font-size: 16px;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .language-dropdown {
+    min-width: 180px;
+    right: auto;
+    left: 0;
+  }
+  .language-option {
+    padding: 14px 16px;
+    min-height: 44px;
+  }
+  .language-option .language-flag {
+    font-size: 22px;
+  }
+  .language-native {
+    font-size: 15px;
+  }
+  .language-name {
+    font-size: 13px;
+  }
+}
+
+/* ── Small phones ── */
+@media (max-width: 480px) {
+  .language-selector-trigger {
+    padding: 8px 10px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .language-dropdown {
+    min-width: 160px;
+  }
+  .language-option {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+}
+
+.language-buttons {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--dm-color-4, #d4c5b9);
+  border-radius: 10px;
+}
+
+.language-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dm-color-2, #644036);
+  transition: all 0.15s ease;
+}
+
+.language-btn:hover {
+  background: transparent;
+  color: var(--dm-color-1, #492b27);
+  opacity: 0.78;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.language-btn.active {
+  background: white;
+  color: var(--dm-color-1, rgba(71, 71, 71, 0.211));
+}
+
+.language-btn .language-flag {
+  font-size: 16px;
+}
+
+.language-btn .language-code {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .language-dropdown {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .language-selector-trigger {
+    padding: 6px 10px;
+  }
+  
+  .language-code {
+    display: none;
+  }
+}

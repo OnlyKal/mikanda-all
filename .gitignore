@@ -1,0 +1,57 @@
+.DS_Store
+*.pyc
+__pycache__/
+
+# Python
+venv/
+.venv/
+env/
+server/venv/
+server/.venv/
+
+# Local secrets
+.env
+.env.*
+server/.env
+server/.env.*
+
+# Local database and uploaded/generated media
+*.sqlite3
+server/db.sqlite3
+server/media/
+
+# Build artifacts
+build/
+dist/
+server/webapp/dist/
+server/staticfiles/
+server/mobile/build/
+
+# Node / frontend
+node_modules/
+server/webapp/node_modules/
+
+# Flutter / Dart generated files
+.dart_tool/
+server/mobile/.dart_tool/
+server/mobile/.flutter-plugins
+server/mobile/.flutter-plugins-dependencies
+server/mobile/.packages
+server/mobile/ios/.symlinks/
+server/mobile/ios/Pods/
+server/mobile/ios/Flutter/Flutter.framework/
+server/mobile/ios/Flutter/Flutter.podspec
+server/mobile/android/local.properties
+
+# Logs and local caches
+*.log
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE / OS
+.vscode/
+.idea/
+server/mobile/.idea/
+*.iml

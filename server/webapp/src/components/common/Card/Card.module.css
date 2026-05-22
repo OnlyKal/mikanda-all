@@ -1,0 +1,41 @@
+.card {
+  background: var(--glass-bg, rgba(255, 255, 255, 0.62));
+  -webkit-border-radius: 7px; -moz-border-radius: 7px; border-radius: 7px;
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.22));
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  padding: 2em 1.5em;
+  margin-bottom: 1.5em;
+  transition: all var(--transition);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.card--low {
+  box-shadow: var(--shadow-xs), var(--glass-highlight);
+}
+.card--medium {
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+}
+.card--high {
+  box-shadow: var(--glass-shadow-lg), var(--glass-highlight);
+}
+.card:hover {
+  background: var(--glass-bg-strong, rgba(255, 255, 255, 0.78));
+  box-shadow: var(--glass-shadow-hover), var(--glass-highlight);
+  border-color: var(--glass-border-strong, rgba(255, 255, 255, 0.35));
+  transform: translateY(-2px) scale(1.01);
+}
+.card__icon {
+  color: var(--color-primary);
+  font-size: 2.2em;
+  margin-bottom: 0.5em;
+  align-self: center;
+}
+@media (max-width: 700px) {
+  .card {
+    padding: 1em 0.5em;
+  }
+}

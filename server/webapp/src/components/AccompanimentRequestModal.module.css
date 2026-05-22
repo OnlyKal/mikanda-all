@@ -1,0 +1,597 @@
+/* ═══════════════════════════════════════════════════════════════
+   AccompanimentRequestModal — Design System v3.0
+   ═══════════════════════════════════════════════════════════════ */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(73, 43, 39, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(32px) saturate(150%);
+  -webkit-backdrop-filter: blur(32px) saturate(150%);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 24px 64px rgba(73, 43, 39, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  max-width: 480px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  z-index: 10000;
+  animation: modalAppear 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  border-bottom: 1px solid rgba(224, 216, 208, 0.5);
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 1;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: #374f71;
+}
+
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  background: #dc3545;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.closeBtn svg {
+  width: 18px;
+  height: 18px;
+  color: #ffffff;
+  stroke-width: 2.5;
+  display: block;
+}
+
+.closeBtn:hover {
+  background: #b02a37;
+  transform: scale(1.05);
+}
+
+.closeBtn:active {
+  transform: scale(0.95);
+}
+
+.closeBtn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.content {
+  padding: 20px;
+  overflow: visible;
+}
+
+/* ── Info Cards ── */
+.infoCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(245, 245, 247, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 7px;
+  margin-bottom: 16px;
+}
+
+.infoIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #dce5f0;
+  border-radius: 7px;
+  color: #374f71;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.infoContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.infoLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #8da2be;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 2px 0;
+}
+
+.infoValue {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #374f71;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Price highlight */
+.priceCard .infoIcon {
+  background: #e6f4ed;
+  color: #2d8659;
+}
+
+.priceCard .infoValue {
+  color: #1e6b45;
+  font-weight: 600;
+}
+
+/* ── Pricing Section ── */
+.pricingSection {
+  margin-bottom: 20px;
+  overflow: visible;
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #dee2e6;
+}
+
+.priceRow:last-of-type {
+  border-bottom: none;
+}
+
+.priceRowIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #e9ecef;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.priceRowIcon svg {
+  width: 16px;
+  height: 16px;
+  color: #6c757d;
+}
+
+.priceRowContent {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.priceRowLabel {
+  font-size: 0.8125rem;
+  color: #495057;
+}
+
+.priceRowValue {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374f71;
+}
+
+/* Total Row with Hover Effect */
+.totalRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px;
+  background: linear-gradient(135deg, #374f71 0%, #4a6a94 100%);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.totalRow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(55, 79, 113, 0.35);
+}
+
+.totalRowIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.totalRowIcon svg {
+  width: 20px;
+  height: 20px;
+  color: #ffffff;
+}
+
+.totalRowContent {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.totalRowLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.totalRowValue {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Total Tooltip */
+.totalTooltip {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 14px 16px;
+  min-width: 260px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  border: 1px solid #e0d8d0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+  z-index: 10001;
+  pointer-events: none;
+}
+
+.totalTooltip::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-bottom-color: #ffffff;
+}
+
+.totalRow:hover .totalTooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(4px);
+}
+
+.tooltipTitle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #374f71;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.tooltipRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 0.8125rem;
+  color: #495057;
+}
+
+.tooltipRow span:last-child {
+  font-weight: 500;
+  color: #374f71;
+}
+
+.tooltipTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0 0;
+  margin-top: 8px;
+  border-top: 1px dashed #dee2e6;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374f71;
+}
+
+/* ── Form ── */
+.formGroup {
+  margin-bottom: 16px;
+}
+
+.formGroup label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #374f71;
+  margin-bottom: 8px;
+}
+
+.formGroup textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e0d8d0;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  color: #374f71;
+  background: #ffffff;
+  resize: vertical;
+  min-height: 100px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  box-sizing: border-box;
+}
+
+.formGroup textarea::placeholder {
+  color: #8da2be;
+}
+
+.formGroup textarea:focus {
+  outline: none;
+  border-color: #a05e4b;
+  box-shadow: 0 0 0 3px rgba(160, 94, 75, 0.1);
+}
+
+.formGroup textarea:disabled {
+  background: #f5f5f7;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ── Error State ── */
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: #fce8e6;
+  color: #c0392b;
+  border-radius: 7px;
+  font-size: 0.8125rem;
+}
+
+.error p {
+  margin: 0;
+}
+
+/* ── Success State ── */
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.successIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: #e6f4ed;
+  border-radius: 50%;
+  color: #2d8659;
+  font-size: 32px;
+  margin-bottom: 16px;
+  animation: scaleIn 0.3s ease-out;
+}
+
+.successTitle {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: #374f71;
+  margin: 0 0 8px 0;
+}
+
+.successMessage {
+  font-size: 0.8125rem;
+  color: #5a7399;
+  margin: 0;
+}
+
+/* ── Actions ── */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #f0ece8;
+}
+
+.btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 7px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btnPrimary {
+  background: #a05e4b;
+  color: #fff;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: #7d4839;
+  box-shadow: 0 4px 14px rgba(160, 94, 75, 0.18);
+}
+
+.btnSecondary {
+  background: #f5f5f7;
+  color: #374f71;
+}
+
+.btnSecondary:hover:not(:disabled) {
+  background: #e0d8d0;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Loading spinner */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalAppear {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .modal {
+    width: 95%;
+    max-height: 90vh;
+    margin: 16px;
+  }
+
+  .header {
+    padding: 14px;
+  }
+
+  .header h2 {
+    font-size: 0.9375rem;
+  }
+
+  .closeBtn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .content {
+    padding: 14px;
+  }
+
+  .infoCard {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .infoIcon {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+  }
+
+  .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal {
+    width: 98%;
+    border-radius: 8px;
+  }
+
+  .header {
+    padding: 12px;
+  }
+
+  .content {
+    padding: 12px;
+  }
+
+  .infoValue {
+    font-size: 0.875rem;
+  }
+}

@@ -1,0 +1,873 @@
+/* ============================================
+   MIKANDA MEDIA PLAYER CSS
+   Modern, Fluid, Responsive
+   ============================================ */
+
+:root {
+  --mk-accent: #a05e4b;
+  --mk-accent-light: #c77a65;
+  --mk-accent-glow: rgba(160, 94, 75, 0.5);
+  --mk-glass: rgba(0, 0, 0, 0.6);
+  --mk-glass-light: rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   VIDEO PLAYER - INLINE
+   ============================================ */
+
+.mk-video-container {
+  position: relative;
+  width: 100%;
+  background: #0a0a0c;
+  border-radius: 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.mk-video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  cursor: pointer;
+}
+
+/* Loader */
+.mk-video-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.mk-video-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--mk-accent);
+  border-radius: 50%;
+  animation: mkSpin 0.8s linear infinite;
+}
+
+@keyframes mkSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   PLAY OVERLAY
+   ============================================ */
+
+/* Default - Top-left aligned */
+.mk-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 12px;
+  gap: 0;
+  background: rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.mk-video-overlay:hover {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* First video - Top-left (same layout) */
+.mk-video-overlay-top {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 12px;
+  gap: 0;
+  background: rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.mk-video-overlay-top:hover {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.mk-video-overlay-top .mk-video-play-big {
+  width: 38px;
+  height: 38px;
+}
+
+.mk-video-overlay-top .mk-video-play-big svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mk-video-overlay-top .mk-video-caption {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  text-align: left;
+  margin: 0;
+}
+
+/* Play Button */
+.mk-video-play-big {
+  width: 40px;
+  height: 40px;
+  background: var(--mk-accent);
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(160, 94, 75, 0.15);
+}
+
+.mk-video-play-big svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mk-video-overlay:hover .mk-video-play-big,
+.mk-video-overlay-top:hover .mk-video-play-big {
+  transform: scale(1.08);
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(160, 94, 75, 0.2);
+}
+
+.mk-video-overlay .mk-video-caption {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  text-align: left;
+  margin: 0;
+}
+
+.mk-video-caption {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  background: var(--mk-glass);
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+  max-width: 80%;
+}
+
+/* ============================================
+   VIDEO CONTROLS
+   ============================================ */
+
+.mk-video-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  padding: 48px 12px 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.5) 50%, transparent 100%);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all 0.3s ease;
+}
+
+.mk-video-controls.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mk-video-container:hover .mk-video-controls,
+.mk-video-modal-content:hover .mk-video-controls {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Progress Bar Container */
+.mk-video-progress-container {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.mk-video-progress {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  overflow: visible;
+  transition: height 0.15s ease;
+}
+
+.mk-video-progress-container:hover .mk-video-progress {
+  height: 6px;
+}
+
+/* Buffered */
+.mk-video-buffer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+}
+
+/* Progress Fill */
+.mk-video-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--mk-accent), var(--mk-accent-light));
+  border-radius: 20px;
+  transition: width 0.1s linear;
+}
+
+/* Progress Thumb */
+.mk-video-progress-thumb {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%) scale(0);
+  width: 14px;
+  height: 14px;
+  background: var(--mk-accent);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease;
+}
+
+.mk-video-progress-container:hover .mk-video-progress-thumb {
+  transform: translateY(-50%) scale(1);
+}
+
+/* Seek Preview */
+.mk-video-seek-preview {
+  position: absolute;
+  bottom: 100%;
+  transform: translateX(-50%);
+  margin-bottom: 8px;
+  padding: 6px 12px;
+  background: var(--mk-glass);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Controls Bar */
+.mk-video-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mk-video-bar-left,
+.mk-video-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Control Buttons */
+.mk-video-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 20px !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  padding: 0 !important;
+}
+
+.mk-video-btn:hover {
+  background: var(--mk-glass-light) !important;
+  color: #fff !important;
+}
+
+.mk-video-btn:active {
+  transform: scale(0.95);
+}
+
+/* Skip Buttons */
+.mk-video-btn-skip {
+  position: relative;
+}
+
+.mk-video-skip-label {
+  position: absolute;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  bottom: 4px;
+  right: 4px;
+}
+
+/* Speed Button */
+.mk-video-btn-speed {
+  min-width: 38px;
+  gap: 2px;
+}
+
+.mk-video-speed-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--mk-accent-light);
+}
+
+/* Time Display */
+.mk-video-time {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+/* ============================================
+   VOLUME SLIDER
+   ============================================ */
+
+.mk-video-volume-wrapper {
+  position: relative;
+}
+
+.mk-video-volume-slider {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 12px;
+  padding: 12px 8px;
+  background: var(--mk-glass);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.mk-video-volume-track {
+  width: 8px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.mk-video-volume-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, var(--mk-accent), var(--mk-accent-light));
+  border-radius: 20px;
+  transition: height 0.1s ease;
+}
+
+/* ============================================
+   SPEED MENU
+   ============================================ */
+
+.mk-video-speed-wrapper {
+  position: relative;
+}
+
+.mk-video-speed-menu {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 12px;
+  background: var(--mk-glass);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  min-width: 80px;
+}
+
+.mk-video-speed-option {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mk-video-speed-option:hover {
+  background: var(--mk-glass-light);
+}
+
+.mk-video-speed-option.active {
+  color: var(--mk-accent-light);
+  background: rgba(160, 94, 75, 0.2);
+}
+
+/* ============================================
+   VIDEO MODAL
+   ============================================ */
+
+.mk-video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.25s ease;
+}
+
+.mk-video-modal.closing {
+  animation: fadeOut 0.2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.mk-video-modal-content {
+  position: relative;
+  width: 98%;
+  max-width: 1600px;
+  max-height: 90vh;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 0 !important;
+  overflow: hidden;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+}
+
+.mk-video-modal-content:fullscreen {
+  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  border-radius: 0 !important;
+}
+
+.mk-video-modal-element {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  cursor: pointer;
+}
+
+.mk-video-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  width: 48px;
+  height: 48px;
+  background: var(--mk-glass) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 50% !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+  padding: 0 !important;
+}
+
+.mk-video-modal-close:hover {
+  background: rgba(220, 50, 50, 0.6) !important;
+  color: #fff !important;
+  transform: scale(1.05);
+}
+
+.mk-video-modal-caption {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 15;
+  background: var(--mk-glass);
+  color: rgba(255, 255, 255, 0.95);
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  max-width: 50%;
+}
+
+/* ============================================
+   MEDIA GRID
+   ============================================ */
+
+.mk-media-grid {
+  display: grid;
+  gap: 8px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.mk-media-grid.mk-media-count-1 {
+  grid-template-columns: 1fr;
+}
+
+.mk-media-grid.mk-media-count-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.mk-media-grid.mk-media-count-3 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.mk-media-grid.mk-media-count-3 .mk-media-item:first-child {
+  grid-column: span 2;
+}
+
+.mk-media-grid.mk-media-count-4 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.mk-media-item {
+  position: relative;
+  background: #1a1a1c;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.mk-media-item-image {
+  aspect-ratio: 16 / 9;
+}
+
+.mk-media-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.mk-media-item-image:hover img {
+  transform: scale(1.02);
+}
+
+.mk-media-image-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.mk-media-image-overlay:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.mk-media-zoom-icon {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s ease;
+  color: white;
+  font-size: 28px;
+}
+
+.mk-media-image-overlay:hover .mk-media-zoom-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.mk-media-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
+  width: 32px;
+  height: 32px;
+  background: var(--mk-glass);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.mk-media-item:hover .mk-media-remove {
+  opacity: 1;
+}
+
+.mk-media-remove:hover {
+  background: rgba(220, 50, 50, 0.8);
+  transform: scale(1.1);
+}
+
+/* PDF Item */
+.mk-media-item-pdf {
+  aspect-ratio: 16 / 9;
+}
+
+.mk-media-pdf-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #252529;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.mk-media-pdf-content:hover {
+  background: #2d2d32;
+  color: white;
+}
+
+.mk-media-pdf-icon {
+  font-size: 32px;
+  color: var(--mk-accent);
+}
+
+.mk-media-pdf-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .mk-video-play-big {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mk-video-overlay-top .mk-video-play-big {
+    width: 34px;
+    height: 34px;
+  }
+
+  .mk-video-overlay-top {
+    padding: 10px;
+  }
+
+  .mk-video-overlay {
+    padding: 10px;
+  }
+
+  .mk-video-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .mk-video-btn-skip .mk-video-skip-label {
+    display: none;
+  }
+
+  .mk-video-controls {
+    padding: 40px 10px 8px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mk-video-progress {
+    height: 5px;
+  }
+
+  .mk-video-time {
+    font-size: 12px;
+  }
+
+  .mk-video-modal-content {
+    width: 98%;
+    border-radius: 20px;
+  }
+
+  .mk-video-modal-close {
+    width: 44px;
+    height: 44px;
+    top: 12px;
+    right: 12px;
+  }
+
+  .mk-video-volume-slider {
+    display: none;
+  }
+
+  .mk-media-grid.mk-media-count-2,
+  .mk-media-grid.mk-media-count-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .mk-media-grid.mk-media-count-3 .mk-media-item:first-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .mk-video-play-big {
+    width: 32px;
+    height: 32px;
+  }
+
+  .mk-video-play-big svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .mk-video-overlay-top .mk-video-play-big {
+    width: 30px;
+    height: 30px;
+  }
+
+  .mk-video-overlay-top {
+    padding: 8px;
+  }
+
+  .mk-video-overlay {
+    padding: 8px;
+  }
+
+  .mk-video-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .mk-video-time {
+    font-size: 11px;
+    margin-left: 4px;
+  }
+
+  .mk-video-caption {
+    font-size: 12px;
+    padding: 6px 12px;
+    max-width: 90%;
+  }
+
+  .mk-video-modal-content {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    max-width: 100%;
+    aspect-ratio: auto;
+  }
+
+  .mk-video-modal-close {
+    width: 44px;
+    height: 44px;
+    top: 10px;
+    right: 10px;
+  }
+
+  .mk-video-modal-caption {
+    font-size: 12px;
+    padding: 8px 12px;
+    top: 10px;
+    left: 10px;
+    max-width: 60%;
+  }
+
+  .mk-video-speed-menu {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* ============================================
+   TOUCH OPTIMIZATIONS
+   ============================================ */
+
+@media (hover: none) and (pointer: coarse) {
+  .mk-video-controls {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mk-video-progress-thumb {
+    transform: translateY(-50%) scale(1);
+    width: 16px;
+    height: 16px;
+  }
+
+  .mk-video-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .mk-video-progress-container {
+    height: 28px;
+  }
+
+  .mk-video-progress {
+    height: 6px;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-video-play-big,
+  .mk-video-btn,
+  .mk-video-controls,
+  .mk-video-progress-thumb,
+  .mk-video-modal,
+  .mk-video-modal-close {
+    transition: none;
+  }
+
+  .mk-video-spinner {
+    animation: none;
+  }
+}

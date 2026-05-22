@@ -1,0 +1,179 @@
+/* ═══════════════════════════════════════════════════════════════
+   MIKANDA — Design System Variables v3.0
+   Apple-inspired · Deep Brown / Warm Brown / Deep Blue / White
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Brand Palette ── */
+  --color-primary: #374f71;
+  --color-primary-hover: #2c4060;
+  --color-primary-dark: #492b27;
+  --color-primary-light: #4a6a96;
+  --color-primary-lighter: #6b8bb8;
+  --color-primary-50: #f0f4f8;
+  --color-primary-100: #dce5f0;
+  --color-primary-200: #b8cade;
+  --color-primary-300: #8fabc8;
+
+  /* ── Warm Accent ── */
+  --color-accent: #a05e4b;
+  --color-accent-light: #c4816e;
+  --color-accent-dark: #7d4839;
+  --color-secondary: #a05e4b;
+  --color-secondary-light: #c4816e;
+
+  /* ── Status Colors ── */
+  --color-success: #2d8659;
+  --color-success-light: #e6f4ed;
+  --color-success-dark: #1e6b45;
+  --color-error: #c0392b;
+  --color-error-light: #fce8e6;
+  --color-error-dark: #a93226;
+  --color-warning: #c17d10;
+  --color-warning-light: #fdf3e0;
+  --color-warning-dark: #9a6400;
+  --color-info: #374f71;
+  --color-info-light: #e8eef6;
+
+  /* ── Neutral / Background ── */
+  --color-bg: #ffffff;
+  --color-bg-light: #ffffff;
+  --color-bg-section: #fafafa;
+  --color-bg-dark: #1d1d1f;
+  --color-bg-darker: #000000;
+  --color-bg-card: #ffffff;
+  --color-bg-glass: rgba(255, 255, 255, 0.72);
+  --color-bg-glass-dark: rgba(29, 29, 31, 0.88);
+  --color-bg-hover: #f5f5f7;
+  --color-bg-subtle: #f5f5f7;
+
+  /* ── Text ── */
+  --color-text: #374f71;
+  --color-text-secondary: #5a7399;
+  --color-text-muted: #8da2be;
+  --color-text-light: #5a7399;
+  --color-text-inverse: #ffffff;
+
+  /* ── Borders ── */
+  --color-border: #e0d8d0;
+  --color-border-light: #f0ece8;
+  --color-border-focus: #a05e4b;
+
+  /* ── Badge defaults ── */
+  --color-badge: #f5f0ed;
+  --color-badge-text: #492b27;
+
+  /* ── Typography ── */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-base: 0.9375rem;
+  --font-size-lg: 1.0625rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+  --font-size-5xl: 3.5rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* ── 8px Spacing System ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ── Border radius (standardized 7px) ── */
+  --radius-sm: 7px;
+  --radius-md: 7px;
+  --radius: 7px;
+  --radius-lg: 7px;
+  --radius-xl: 7px;
+  --radius-2xl: 7px;
+  --radius-full: 7px;
+
+  /* ── Shadows (Apple-subtle) ── */
+  --shadow-xs: 0 1px 2px rgba(73, 43, 39, 0.04);
+  --shadow-sm: 0 1px 3px rgba(73, 43, 39, 0.06);
+  --shadow: 0 2px 8px rgba(73, 43, 39, 0.06);
+  --shadow-md: 0 4px 12px rgba(73, 43, 39, 0.08);
+  --shadow-lg: 0 8px 28px rgba(73, 43, 39, 0.08);
+  --shadow-xl: 0 16px 48px rgba(73, 43, 39, 0.1);
+  --shadow-glass: 0 4px 24px rgba(73, 43, 39, 0.04);
+  --shadow-blue: 0 4px 14px rgba(160, 94, 75, 0.18);
+  --shadow-blue-lg: 0 8px 24px rgba(160, 94, 75, 0.22);
+  --shadow-card-hover: 0 8px 24px rgba(73, 43, 39, 0.1);
+  --shadow-inner: inset 0 1px 2px rgba(73, 43, 39, 0.04);
+
+  /* ── Transitions (Apple-smooth) ── */
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+  --ease-spring: cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: 0.18s var(--ease-out);
+  --transition: 0.28s var(--ease-out);
+  --transition-slow: 0.4s var(--ease-out);
+  --transition-spring: 0.5s var(--ease-spring);
+
+  /* ── Blur ── */
+  --blur-sm: blur(8px);
+  --blur-glass: blur(24px);
+  --blur-md: blur(16px);
+  --blur-lg: blur(44px);
+  --blur-xl: blur(60px);
+
+  /* ── Glassmorphism Tokens ── */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.45);
+  --glass-bg-dark: rgba(73, 43, 39, 0.72);
+  --glass-bg-dark-strong: rgba(73, 43, 39, 0.85);
+  --glass-bg-primary: rgba(55, 79, 113, 0.65);
+  --glass-bg-accent: rgba(160, 94, 75, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-border-strong: rgba(255, 255, 255, 0.35);
+  --glass-border-subtle: rgba(255, 255, 255, 0.12);
+  --glass-border-dark: rgba(73, 43, 39, 0.12);
+  --glass-shadow: 0 8px 32px rgba(73, 43, 39, 0.08);
+  --glass-shadow-lg: 0 12px 48px rgba(73, 43, 39, 0.12);
+  --glass-shadow-hover: 0 16px 48px rgba(73, 43, 39, 0.14);
+  --glass-shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  /* ── Flat Colors (no gradients) ── */
+  --color-hero-bg: #374f71;
+  --color-fill-bar: #a05e4b;
+
+  /* ── Layout ── */
+  --max-width: 1120px;
+  --navbar-height: 56px;
+
+  /* ── Legacy compat aliases ── */
+  --primary: var(--color-primary);
+  --primary-light: var(--color-primary-light);
+  --primary-dark: var(--color-primary-dark);
+  --accent: var(--color-accent);
+  --accent-light: var(--color-accent-light);
+  --bg: var(--color-bg);
+  --bg-card: var(--color-bg-card);
+  --bg-hover: var(--color-bg-hover);
+  --bg-light: var(--color-bg-light);
+  --text: var(--color-text);
+  --text-light: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --border: var(--color-border);
+  --border-light: var(--color-border-light);
+  --error: var(--color-error);
+  --success: var(--color-success);
+  --warning: var(--color-warning);
+}

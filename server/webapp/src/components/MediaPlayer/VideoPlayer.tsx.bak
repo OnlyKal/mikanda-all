@@ -1,0 +1,346 @@
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { FiPlay, FiPause, FiVolume2, FiVolumeX, FiMaximize, FiX } from 'react-icons/fi';
+
+// ====================
+// TYPES
+// ====================
+interface VideoPlayerProps {
+  src: string;
+  poster?: string;
+  caption?: string;
+  isFirst?: boolean; // Position play button at top instead of center
+}
+
+// ====================
+// COMPONENT
+// ====================
+const VideoPlayer: React.FC<VideoPlayerProps> = ({ src, poster, caption, isFirst = false }) => {
+  // Refs
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const modalVideoRef = useRef<HTMLVideoElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+
+  // State
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(1);
+  const [isMuted, setIsMuted] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [showControls, setShowControls] = useState(true);
+
+  // Timer for auto-hide controls
+  const hideTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // ====================
+  // VIDEO CONTROLS
+  // ====================
+  const getVideo = useCallback(() => {
+    return showModal ? modalVideoRef.current : videoRef.current;
+  }, [showModal]);
+
+  const togglePlay = useCallback(() => {
+    const video = getVideo();
+    if (!video) return;
+    
+    if (video.paused) {
+      video.play().catch(console.error);
+    } else {
+      video.pause();
+    }
+  }, [getVideo]);
+
+  const handleSeek = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const video = getVideo();
+    const progress = progressRef.current;
+    if (!video || !progress) return;
+    
+    const rect = progress.getBoundingClientRect();
+    const percent = (e.clientX - rect.left) / rect.width;
+    video.currentTime = percent * video.duration;
+  }, [getVideo]);
+
+  const toggleMute = useCallback(() => {
+    const video = getVideo();
+    if (!video) return;
+    video.muted = !video.muted;
+    setIsMuted(!isMuted);
+  }, [getVideo, isMuted]);
+
+  const formatTime = (time: number): string => {
+    if (!isFinite(time)) return '0:00';
+    const mins = Math.floor(time / 60);
+    const secs = Math.floor(time % 60);
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  // ====================
+  // MODAL HANDLERS
+  // ====================
+  const openModal = useCallback(() => {
+    const video = videoRef.current;
+    if (video) video.pause();
+    setShowModal(true);
+    document.body.style.overflow = 'hidden';
+    
+    // Sync state after modal opens
+    setTimeout(() => {
+      const modalVideo = modalVideoRef.current;
+      const inlineVideo = videoRef.current;
+      if (modalVideo && inlineVideo) {
+        modalVideo.currentTime = inlineVideo.currentTime;
+        modalVideo.volume = inlineVideo.volume;
+        modalVideo.muted = inlineVideo.muted;
+        modalVideo.play().catch(console.error);
+      }
+    }, 50);
+  }, []);
+
+  const closeModal = useCallback(() => {
+    const modalVideo = modalVideoRef.current;
+    const savedTime = modalVideo?.currentTime || 0;
+    const wasPlaying = modalVideo && !modalVideo.paused;
+    
+    if (modalVideo) modalVideo.pause();
+    setClosing(true);
+    
+    setTimeout(() => {
+      setShowModal(false);
+      setClosing(false);
+      document.body.style.overflow = '';
+      
+      // Sync back to inline video
+      setTimeout(() => {
+        const video = videoRef.current;
+        if (video) {
+          video.currentTime = savedTime;
+          if (wasPlaying) video.play().catch(console.error);
+        }
+      }, 50);
+    }, 200);
+  }, []);
+
+  // ====================
+  // VIDEO EVENTS
+  // ====================
+  const attachEvents = useCallback((video: HTMLVideoElement) => {
+    const onTimeUpdate = () => setCurrentTime(video.currentTime);
+    const onDurationChange = () => setDuration(video.duration);
+    const onPlay = () => setIsPlaying(true);
+    const onPause = () => setIsPlaying(false);
+    const onWaiting = () => setLoading(true);
+    const onCanPlay = () => setLoading(false);
+
+    video.addEventListener('timeupdate', onTimeUpdate);
+    video.addEventListener('durationchange', onDurationChange);
+    video.addEventListener('play', onPlay);
+    video.addEventListener('pause', onPause);
+    video.addEventListener('waiting', onWaiting);
+    video.addEventListener('canplay', onCanPlay);
+
+    return () => {
+      video.removeEventListener('timeupdate', onTimeUpdate);
+      video.removeEventListener('durationchange', onDurationChange);
+      video.removeEventListener('play', onPlay);
+      video.removeEventListener('pause', onPause);
+      video.removeEventListener('waiting', onWaiting);
+      video.removeEventListener('canplay', onCanPlay);
+    };
+  }, []);
+
+  // Attach to inline video
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video) return attachEvents(video);
+  }, [attachEvents]);
+
+  // Attach to modal video
+  useEffect(() => {
+    const video = modalVideoRef.current;
+    if (video && showModal) return attachEvents(video);
+  }, [showModal, attachEvents]);
+
+  // ====================
+  // KEYBOARD SHORTCUTS
+  // ====================
+  useEffect(() => {
+    if (!showModal) return;
+    
+    const handleKey = (e: KeyboardEvent) => {
+      switch (e.key) {
+        case ' ':
+        case 'k':
+          e.preventDefault();
+          togglePlay();
+          break;
+        case 'Escape':
+          closeModal();
+          break;
+        case 'm':
+          toggleMute();
+          break;
+      }
+    };
+    
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [showModal, togglePlay, closeModal, toggleMute]);
+
+  // ====================
+  // AUTO-HIDE CONTROLS
+  // ====================
+  const resetHideTimer = useCallback(() => {
+    setShowControls(true);
+    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    if (isPlaying) {
+      hideTimerRef.current = setTimeout(() => setShowControls(false), 3000);
+    }
+  }, [isPlaying]);
+
+  useEffect(() => {
+    if (!isPlaying) setShowControls(true);
+    return () => {
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    };
+  }, [isPlaying]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
+
+  // ====================
+  // PROGRESS CALCULATION
+  // ====================
+  const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
+
+  // ====================
+  // CONTROLS COMPONENT
+  // ====================
+  const renderControls = () => (
+    <div className={`mk-video-controls ${showControls || !isPlaying ? 'visible' : ''}`}>
+      {/* Progress Bar */}
+      <div 
+        ref={progressRef}
+        className="mk-video-progress" 
+        onClick={handleSeek}
+      >
+        <div className="mk-video-progress-fill" style={{ width: `${progress}%` }} />
+      </div>
+      
+      {/* Controls Bar */}
+      <div className="mk-video-bar">
+        <div className="mk-video-bar-left">
+          <button className="mk-video-btn" onClick={togglePlay}>
+            {isPlaying ? <FiPause size={20} /> : <FiPlay size={20} />}
+          </button>
+          <button className="mk-video-btn" onClick={toggleMute}>
+            {isMuted ? <FiVolumeX size={20} /> : <FiVolume2 size={20} />}
+          </button>
+          <span className="mk-video-time">
+            {formatTime(currentTime)} / {formatTime(duration)}
+          </span>
+        </div>
+        
+        {!showModal && (
+          <button className="mk-video-btn" onClick={openModal}>
+            <FiMaximize size={20} />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+
+  // ====================
+  // RENDER
+  // ====================
+  return (
+    <>
+      {/* Inline Player */}
+      <div 
+        className="mk-video-container"
+        onMouseMove={resetHideTimer}
+        onMouseLeave={() => isPlaying && setShowControls(false)}
+        onTouchStart={resetHideTimer}
+      >
+        <video
+          ref={videoRef}
+          src={src}
+          poster={poster}
+          className="mk-video-element"
+          onClick={togglePlay}
+          playsInline
+          preload="metadata"
+        />
+
+        {/* Loading Spinner */}
+        {loading && (
+          <div className="mk-video-loader">
+            <div className="mk-video-spinner" />
+          </div>
+        )}
+
+        {/* Play Overlay */}
+        {!isPlaying && !currentTime && (
+          <div className={isFirst ? 'mk-video-overlay-top' : 'mk-video-overlay'} onClick={openModal}>
+            <div className="mk-video-play-big">
+              <FiPlay size={28} />
+            </div>
+            {caption && <span className="mk-video-caption">{caption}</span>}
+          </div>
+        )}
+
+        {(isPlaying || currentTime > 0) && renderControls()}
+      </div>
+
+      {/* Modal Player */}
+      {showModal && (
+        <div 
+          className={`mk-video-modal ${closing ? 'closing' : ''}`}
+          onClick={(e) => e.target === e.currentTarget && closeModal()}
+        >
+          <div 
+            className="mk-video-modal-content"
+            onMouseMove={resetHideTimer}
+            onMouseLeave={() => isPlaying && setShowControls(false)}
+            onTouchStart={resetHideTimer}
+          >
+            {/* Close Button */}
+            <button 
+              className="mk-video-modal-close" 
+              onClick={closeModal}
+            >
+              <FiX size={24} />
+            </button>
+
+            <video
+              ref={modalVideoRef}
+              src={src}
+              className="mk-video-modal-element"
+              onClick={togglePlay}
+              playsInline
+            />
+
+            {loading && (
+              <div className="mk-video-loader">
+                <div className="mk-video-spinner" />
+              </div>
+            )}
+
+            {renderControls()}
+
+            {caption && (
+              <div className="mk-video-modal-caption">{caption}</div>
+            )}
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default VideoPlayer;

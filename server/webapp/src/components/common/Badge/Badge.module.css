@@ -1,0 +1,21 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(245, 240, 237, 0.72);
+  color: var(--color-badge-text);
+  -webkit-border-radius: 7px; -moz-border-radius: 7px; border-radius: 7px;
+  padding: 0.25em 0.75em;
+  font-size: 0.95em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 1px 4px rgba(73, 43, 39, 0.06);
+  border: 1px solid var(--glass-border-subtle, rgba(255, 255, 255, 0.12));
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+  gap: 0.4em;
+}
+.badge__icon {
+  font-size: 1.1em;
+  margin-right: 0.2em;
+  color: var(--color-primary);
+}

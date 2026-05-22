@@ -1,0 +1,229 @@
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+import styles from './ImageViewer.module.css';
+
+// ====================
+// TYPES
+// ====================
+interface ImageItem {
+  url: string;
+  caption?: string;
+}
+
+interface ImageViewerProps {
+  images: ImageItem[] | string[];
+  initialIndex?: number;
+  onClose: () => void;
+}
+
+// ====================
+// COMPONENT
+// ====================
+const ImageViewer: React.FC<ImageViewerProps> = ({
+  images,
+  initialIndex = 0,
+  onClose,
+}) => {
+  // Normalize images to consistent format
+  const normalizedImages = React.useMemo<ImageItem[]>(() => 
+    images.map(img => typeof img === 'string' ? { url: img } : img),
+    [images]
+  );
+
+  // State
+  const [index, setIndex] = useState(initialIndex);
+  const [loading, setLoading] = useState(true);
+  const [closing, setClosing] = useState(false);
+
+  // Refs for touch handling
+  const touchStartX = useRef<number>(0);
+  const touchDeltaX = useRef<number>(0);
+  const imageContainerRef = useRef<HTMLDivElement>(null);
+
+  // Current image
+  const current = normalizedImages[index];
+  const total = normalizedImages.length;
+  const hasMultiple = total > 1;
+
+  // ====================
+  // NAVIGATION
+  // ====================
+  const goTo = useCallback((newIndex: number) => {
+    if (newIndex < 0 || newIndex >= total) return;
+    setLoading(true);
+    setIndex(newIndex);
+  }, [total]);
+
+  const goPrev = useCallback(() => {
+    goTo(index === 0 ? total - 1 : index - 1);
+  }, [goTo, index, total]);
+
+  const goNext = useCallback(() => {
+    goTo(index === total - 1 ? 0 : index + 1);
+  }, [goTo, index, total]);
+
+  // ====================
+  // CLOSE HANDLER
+  // ====================
+  const handleClose = useCallback(() => {
+    setClosing(true);
+    setTimeout(() => onClose(), 200);
+  }, [onClose]);
+
+  // ====================
+  // KEYBOARD NAVIGATION
+  // ====================
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      switch (e.key) {
+        case 'Escape':
+          handleClose();
+          break;
+        case 'ArrowLeft':
+          if (hasMultiple) goPrev();
+          break;
+        case 'ArrowRight':
+          if (hasMultiple) goNext();
+          break;
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [handleClose, goPrev, goNext, hasMultiple]);
+
+  // ====================
+  // BODY SCROLL LOCK
+  // ====================
+  useEffect(() => {
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, []);
+
+  // ====================
+  // TOUCH HANDLERS
+  // ====================
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchDeltaX.current = 0;
+  }, []);
+
+  const handleTouchMove = useCallback((e: React.TouchEvent) => {
+    touchDeltaX.current = e.touches[0].clientX - touchStartX.current;
+  }, []);
+
+  const handleTouchEnd = useCallback(() => {
+    const threshold = 60;
+    if (hasMultiple) {
+      if (touchDeltaX.current > threshold) {
+        goPrev();
+      } else if (touchDeltaX.current < -threshold) {
+        goNext();
+      }
+    }
+    touchDeltaX.current = 0;
+  }, [hasMultiple, goPrev, goNext]);
+
+  // ====================
+  // PRELOAD IMAGES
+  // ====================
+  useEffect(() => {
+    // Preload adjacent images
+    if (hasMultiple) {
+      const prevIdx = index === 0 ? total - 1 : index - 1;
+      const nextIdx = index === total - 1 ? 0 : index + 1;
+      
+      [prevIdx, nextIdx].forEach(i => {
+        const img = new Image();
+        img.src = normalizedImages[i].url;
+      });
+    }
+  }, [index, normalizedImages, hasMultiple, total]);
+
+  // ====================
+  // RENDER
+  // ====================
+  if (!current) return null;
+
+  return (
+    <div 
+      className={`${styles.overlay} ${closing ? styles.closing : ''}`}
+      onClick={handleClose}
+    >
+      {/* Close Button */}
+      <button 
+        className={styles.closeBtn}
+        onClick={(e) => { e.stopPropagation(); handleClose(); }}
+        aria-label="Fermer"
+      >
+        <FiX size={24} />
+      </button>
+
+      {/* Counter */}
+      {hasMultiple && (
+        <div className={styles.counter}>
+          {index + 1} / {total}
+        </div>
+      )}
+
+      {/* Main Image Container */}
+      <div 
+        ref={imageContainerRef}
+        className={styles.imageContainer}
+        onClick={(e) => e.stopPropagation()}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+      >
+        {/* Loading Spinner */}
+        {loading && (
+          <div className={styles.loader}>
+            <div className={styles.spinner} />
+          </div>
+        )}
+
+        {/* Image */}
+        <img
+          key={current.url}
+          src={current.url}
+          alt={current.caption || `Image ${index + 1}`}
+          className={`${styles.image} ${!loading ? styles.loaded : ''}`}
+          onLoad={() => setLoading(false)}
+          onError={() => setLoading(false)}
+          draggable={false}
+        />
+      </div>
+
+      {/* Caption */}
+      {current.caption && (
+        <div className={styles.caption} onClick={(e) => e.stopPropagation()}>
+          {current.caption}
+        </div>
+      )}
+
+      {/* Navigation Arrows (Desktop) */}
+      {hasMultiple && (
+        <>
+          <button
+            className={`${styles.navBtn} ${styles.navPrev}`}
+            onClick={(e) => { e.stopPropagation(); goPrev(); }}
+            aria-label="Image précédente"
+          >
+            <FiChevronLeft size={28} />
+          </button>
+          <button
+            className={`${styles.navBtn} ${styles.navNext}`}
+            onClick={(e) => { e.stopPropagation(); goNext(); }}
+            aria-label="Image suivante"
+          >
+            <FiChevronRight size={28} />
+          </button>
+        </>
+      )}
+    </div>
+  );
+};
+
+export default ImageViewer;

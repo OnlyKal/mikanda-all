@@ -1,0 +1,90 @@
+.button {
+  font-family: inherit;
+  font-size: 1rem;
+  -webkit-border-radius: 7px; -moz-border-radius: 7px; border-radius: 7px;
+  border: none;
+  padding: 0.75em 1.5em;
+  background: var(--color-primary);
+  color: #fff;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: var(--glass-shadow, var(--shadow-glass)), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 600;
+  position: relative;
+  outline: none;
+}
+.button--primary {
+  background: var(--color-primary);
+}
+.button--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  transform: translateY(-2px) scale(1.03);
+}
+.button--secondary {
+  background: var(--glass-bg, var(--color-bg-glass));
+  color: var(--color-primary);
+  border: 1px solid var(--glass-border-dark, var(--color-primary));
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+}
+.button--secondary:hover:not(:disabled) {
+  background: var(--glass-bg-strong, var(--color-badge));
+  color: var(--color-primary-hover);
+  border-color: var(--color-primary);
+}
+.button--danger {
+  background: #ef4444;
+  color: #fff;
+}
+.button--danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+.button--ghost {
+  background: rgba(255, 255, 255, 0.25);
+  color: var(--color-primary);
+  border: 1px solid var(--glass-border-dark, rgba(55, 79, 113, 0.2));
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+  box-shadow: none;
+}
+.button--ghost:hover:not(:disabled) {
+  background: var(--glass-bg, var(--color-bg-glass));
+  border-color: var(--color-primary);
+  box-shadow: var(--glass-shadow);
+}
+.button--small {
+  padding: 0.5em 1em;
+  font-size: 0.95rem;
+}
+.button--large {
+  padding: 1.1em 2em;
+  font-size: 1.15rem;
+}
+.button--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.button--full-width {
+  width: 100%;
+}
+.button__icon {
+  font-size: 1.2em;
+  vertical-align: middle;
+}
+.button__spinner {
+  width: 1.2em;
+  height: 1.2em;
+  border: 2px solid #fff;
+  border-top: 2px solid var(--color-primary-hover);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 0.5em;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

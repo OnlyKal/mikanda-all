@@ -1,0 +1,404 @@
+/* ============================================
+   MIKANDA IMAGE VIEWER
+   Modern, Fluid, Responsive with Zoom
+   ============================================ */
+
+/* === OVERLAY === */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background: rgba(0, 0, 0, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.25s ease;
+}
+
+.overlay.closing {
+  animation: fadeOut 0.2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* === CLOSE BUTTON === */
+.closeBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  width: 48px;
+  height: 48px;
+  border: none !important;
+  border-radius: 50% !important;
+  background: rgba(0, 0, 0, 0.6) !important;
+  color: white !important;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+  padding: 0 !important;
+}
+
+.closeBtn:hover {
+  background: rgba(255, 60, 60, 0.6);
+  transform: scale(1.05);
+}
+
+.closeBtn:active {
+  transform: scale(0.95);
+}
+
+/* === COUNTER === */
+.counter {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 24px;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* === ZOOM CONTROLS === */
+.zoomControls {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 32px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.zoomControls.visible {
+  opacity: 1;
+}
+
+.zoomBtn {
+  width: 40px;
+  height: 40px;
+  border: none !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  padding: 0 !important;
+}
+
+.zoomBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.08);
+}
+
+.zoomBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.zoomLevel {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 48px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* === IMAGE CONTAINER === */
+.imageContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 60px 20px;
+  box-sizing: border-box;
+  touch-action: none;
+  overflow: hidden;
+}
+
+.imageContainer.dragging {
+  cursor: grabbing;
+}
+
+/* === LOADER === */
+.loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #a05e4b;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* === IMAGE === */
+.image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+  box-shadow: 0 8px 48px rgba(0, 0, 0, 0.5);
+  will-change: transform;
+}
+
+.image.loaded {
+  opacity: 1;
+  animation: imageIn 0.35s ease;
+}
+
+.image.zoomed {
+  max-width: none;
+  max-height: none;
+  cursor: grab;
+}
+
+.imageContainer.dragging .image {
+  cursor: grabbing;
+}
+
+@keyframes imageIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* === CAPTION === */
+.caption {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  max-width: 80%;
+  padding: 14px 22px;
+  background: rgba(0, 0, 0, 0.75);
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 15px;
+  text-align: center;
+  line-height: 1.5;
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* === NAVIGATION BUTTONS === */
+.navBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  width: 56px;
+  height: 56px;
+  border: none !important;
+  border-radius: 50% !important;
+  background: rgba(0, 0, 0, 0.6) !important;
+  color: white !important;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+  padding: 0 !important;
+}
+
+.navBtn:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.navBtn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.navPrev {
+  left: 20px;
+}
+
+.navNext {
+  right: 20px;
+}
+
+/* === ZOOM HINT === */
+.zoomHint {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  text-align: center;
+  display: none;
+}
+
+/* === MOBILE RESPONSIVE === */
+@media (max-width: 768px) {
+  .closeBtn {
+    width: 44px;
+    height: 44px;
+    top: 12px;
+    right: 12px;
+  }
+
+  .counter {
+    top: 12px;
+    font-size: 13px;
+    padding: 8px 16px;
+  }
+
+  .imageContainer {
+    padding: 50px 10px;
+  }
+
+  .navBtn {
+    display: none;
+  }
+
+  .caption {
+    bottom: 72px;
+    max-width: 90%;
+    font-size: 14px;
+    padding: 12px 18px;
+  }
+
+  .zoomControls {
+    bottom: 16px;
+    padding: 6px 12px;
+    gap: 6px;
+  }
+
+  .zoomBtn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .zoomLevel {
+    font-size: 12px;
+    min-width: 40px;
+  }
+
+  .zoomHint {
+    display: block;
+    bottom: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .closeBtn {
+    width: 40px;
+    height: 40px;
+    top: 10px;
+    right: 10px;
+  }
+
+  .counter {
+    font-size: 12px;
+    padding: 6px 14px;
+  }
+
+  .caption {
+    font-size: 13px;
+    bottom: 64px;
+    padding: 10px 16px;
+  }
+
+  .spinner {
+    width: 36px;
+    height: 36px;
+  }
+
+  .zoomControls {
+    bottom: 12px;
+  }
+
+  .zoomHint {
+    bottom: 54px;
+    font-size: 11px;
+  }
+}
+
+/* === TOUCH OPTIMIZATIONS === */
+@media (hover: none) and (pointer: coarse) {
+  .zoomBtn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .closeBtn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* === REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .closeBtn,
+  .navBtn,
+  .zoomBtn,
+  .image,
+  .zoomControls {
+    transition: none;
+    animation: none;
+  }
+
+  .spinner {
+    animation: none;
+  }
+
+  .image.loaded {
+    animation: none;
+  }
+}
